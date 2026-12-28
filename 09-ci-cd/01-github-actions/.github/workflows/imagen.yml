@@ -1,0 +1,51 @@
+name: imagen
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m unittest -v
+
+  imagen:
+    needs: pruebas
+    uses: docker/github-builder/.github/workflows/build.yml@v1
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      output: image
+      push: ${{ github.event_name != 'pull_request' }}
+      platforms: linux/amd64,linux/arm64
+      cache: true
+      cache-mode: max
+      meta-images: ${{ vars.DOCKERHUB_USERNAME || 'local' }}/catalogo
+      meta-tags: |
+        type=ref,event=branch
+        type=ref,event=pr
+        type=semver,pattern={{version}}
+        type=sha
+      set-meta-labels: true
+    secrets:
+      registry-auths: |
+        - registry: docker.io
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+  resumen:
+    needs: imagen
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          DIGEST: ${{ needs.imagen.outputs.digest }}
+          VERIFICAR: ${{ needs.imagen.outputs.cosign-verify-commands }}
+        run: |
+          echo "$DIGEST"
+          echo "$VERIFICAR"

@@ -1,0 +1,10 @@
+services:
+  informe:
+    build: .
+    secrets:
+      - api_token
+    command: ["ls", "-ln", "/run/secrets"]
+
+secrets:
+  api_token:
+    environment: API_TOKEN

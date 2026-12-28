@@ -1,0 +1,13 @@
+services:
+  app:
+    models: !reset []
+    environment:
+      LLM_URL: http://doble:8000/engines/v1
+      LLM_MODEL: simulado
+  doble:
+    image: python:3.14-slim
+    command: python /codigo/doble.py
+    volumes:
+      - ./doble.py:/codigo/doble.py:ro
+
+models: !reset {}

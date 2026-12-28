@@ -1,0 +1,18 @@
+services:
+  modelo:
+    build:
+      context: .
+      dockerfile: Dockerfile.modelo
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 2s
+  cliente:
+    build:
+      context: .
+      dockerfile: Dockerfile.cliente
+    depends_on:
+      modelo:
+        condition: service_healthy

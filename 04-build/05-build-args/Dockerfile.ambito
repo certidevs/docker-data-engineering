@@ -1,0 +1,5 @@
+ARG NOMBRE=ada
+FROM alpine:3.23
+RUN echo "sin redeclarar: [$NOMBRE]"
+ARG NOMBRE
+RUN echo "redeclarada: [$NOMBRE]"

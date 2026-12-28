@@ -1,0 +1,18 @@
+include:
+  - ./correo/compose.yaml
+
+services:
+  web:
+    extends:
+      file: ./comun.yaml
+      service: base
+    image: nginx:stable-alpine
+    environment:
+      ENTORNO: base
+
+  worker:
+    extends:
+      file: ./comun.yaml
+      service: base
+    image: alpine:3
+    command: sleep infinity

@@ -1,0 +1,22 @@
+name: tienda
+
+services:
+  web:
+    build: .
+    image: tienda:${VERSION:-1}
+    init: true
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:8-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - datos:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+
+volumes:
+  datos:

@@ -1,0 +1,16 @@
+name: ci
+
+on:
+  push:
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir la imagen
+        run: docker build -t practica-09-ci:prueba .
+
+      - name: Probar la imagen
+        run: ./prueba.sh

@@ -1,0 +1,11 @@
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./sitio:/usr/share/nginx/html:ro
+
+  reloj:
+    image: alpine:3
+    command: sh -c 'while true; do echo "latido $$(date +%T)"; sleep 5; done'

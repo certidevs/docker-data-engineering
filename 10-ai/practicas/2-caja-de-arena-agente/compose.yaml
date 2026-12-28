@@ -1,0 +1,6 @@
+services:
+  agente:
+    image: python:3.14-slim
+    command: tail -f /dev/null
+    volumes:
+      - ./:/workspace

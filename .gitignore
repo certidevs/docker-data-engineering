@@ -1,0 +1,20 @@
+# Entorno y metadatos de uv
+.venv/
+python-latest.txt
+
+# Datos descargados: no se suben, se bajan con datos/descargar.py
+datos/*.zip
+datos/brujula-docker/
+
+# Ficheros que generan los scripts, las prácticas y las pruebas
+*.log
+*.png
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store

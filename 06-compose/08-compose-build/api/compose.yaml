@@ -1,0 +1,10 @@
+services:
+  api:
+    build:
+      context: .
+      target: final
+      args:
+        ENTORNO: desarrollo
+    image: tienda/api:local
+    ports:
+      - "127.0.0.1:8000:8000"

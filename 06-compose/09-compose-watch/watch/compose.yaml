@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:8000:8000"
+    develop:
+      watch:
+        - action: sync
+          path: ./web
+          target: /app/web
+        - action: sync+restart
+          path: ./app.py
+          target: /app/app.py
+        - action: rebuild
+          path: ./requirements.txt

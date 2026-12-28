@@ -1,0 +1,49 @@
+name: comprobar
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Instalar las bibliotecas
+        run: uv sync --group comprobacion
+
+      - name: Descargar el laboratorio
+        run: uv run python datos/descargar.py
+
+      - name: Comprobar que el código compila
+        run: |
+          while IFS= read -r script; do
+            uv run python -m py_compile "$script"
+          done < <(find . -name '*.py' -not -path './.venv/*' | sort)
+
+      - name: Ejecutar las aplicaciones sin servidor
+        run: |
+          uv run python datos/descargar.py
+          uv run python -m pytest extras/ -q
+
+      - name: Ejecutar comprobar.sh con cada solución de las prácticas
+        run: |
+          while IFS= read -r comprobar; do
+            practica="$(dirname "$comprobar")"
+            echo "::group::$practica"
+            "$comprobar" "$(dirname "$practica")/soluciones/$(basename "$practica")"
+            echo "::endgroup::"
+          done < <(find . -path '*/practicas/*/comprobar.sh' -not -path './.venv/*' | sort)
+
+  lecciones:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir las imágenes y validar los Compose de las lecciones
+        run: .github/comprobar-lecciones.sh

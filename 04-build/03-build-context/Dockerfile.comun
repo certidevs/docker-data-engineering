@@ -1,0 +1,4 @@
+FROM alpine:3.23
+WORKDIR /app
+COPY --from=comun config.json .
+RUN cat config.json

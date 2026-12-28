@@ -1,0 +1,23 @@
+services:
+  proxy:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    networks: [publica]
+
+  api:
+    image: nginx:stable-alpine
+    networks:
+      publica:
+      privada:
+        aliases:
+          - backend
+
+  db:
+    image: redis:8-alpine
+    networks: [privada]
+
+networks:
+  publica:
+  privada:
+    internal: true

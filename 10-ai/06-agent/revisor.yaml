@@ -1,0 +1,20 @@
+agents:
+  root:
+    model: openai/gpt-6-luna
+    description: Revisor de proyectos Docker
+    instruction: |
+      Lee el Dockerfile y el fichero de Compose del proyecto.
+      Explica los problemas que veas, ordenados por importancia.
+      No modifiques ficheros: si hay que cambiar algo, delega en corrector.
+    sub_agents: [corrector]
+    toolsets:
+      - type: filesystem
+
+  corrector:
+    model: openai/gpt-6-luna
+    description: Aplica correcciones pequeñas
+    instruction: |
+      Haz el cambio mínimo que te pida el revisor y explica cómo comprobarlo.
+    toolsets:
+      - type: filesystem
+      - type: shell

@@ -1,0 +1,71 @@
+name: desplegar
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      imagen:
+        description: Imagen ya publicada que quieres poner en marcha
+        required: true
+
+env:
+  IMAGEN: ${{ inputs.imagen || format('{0}:{1}', vars.IMAGEN, github.ref_name) }}
+
+jobs:
+  publicar:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ env.IMAGEN }}
+
+  desplegar:
+    needs: publicar
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    environment: produccion
+    concurrency:
+      group: despliegue-produccion
+      cancel-in-progress: false
+    env:
+      SERVIDOR: ${{ vars.SERVIDOR }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Preparar la clave SSH
+        env:
+          CLAVE: ${{ secrets.SSH_KEY }}
+          HOSTS: ${{ vars.KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "$CLAVE" > ~/.ssh/id_ed25519
+          echo "$HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519
+      - name: Desplegar
+        run: |
+          docker context create servidor --docker "host=ssh://deploy@$SERVIDOR"
+          docker --context servidor compose pull
+          docker --context servidor compose up -d --wait
+      - name: Comprobar desde fuera
+        run: curl --fail --retry 5 --retry-all-errors "http://$SERVIDOR/"

@@ -1,0 +1,6 @@
+services:
+  api:
+    ports:
+      - "127.0.0.1:${PUERTO_DEV:-8001}:8000"
+    volumes:
+      - ./:/app

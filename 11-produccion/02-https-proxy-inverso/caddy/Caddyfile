@@ -1,0 +1,3 @@
+{$DOMINIO:localhost} {
+	reverse_proxy web:80
+}

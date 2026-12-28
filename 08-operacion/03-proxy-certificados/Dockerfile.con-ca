@@ -1,0 +1,5 @@
+FROM alpine:3.22
+COPY proxy-brujula.crt /usr/local/share/ca-certificates/
+RUN cat /usr/local/share/ca-certificates/proxy-brujula.crt \
+  >> /etc/ssl/certs/ca-certificates.crt
+RUN apk add --no-cache ca-certificates curl

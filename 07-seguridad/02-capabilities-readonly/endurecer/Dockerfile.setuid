@@ -1,0 +1,3 @@
+FROM debian:trixie-slim
+RUN cp /usr/bin/id /usr/local/bin/id-setuid && chmod u+s /usr/local/bin/id-setuid
+USER 10001

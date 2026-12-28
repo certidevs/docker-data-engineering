@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: brujula
+      POSTGRES_PASSWORD: brujula
+      POSTGRES_DB: tienda
+    ports:
+      - "127.0.0.1:${PUERTO_HOST:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:

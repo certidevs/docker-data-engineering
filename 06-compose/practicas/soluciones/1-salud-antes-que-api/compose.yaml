@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: brujula
+      POSTGRES_PASSWORD: brujula
+      POSTGRES_DB: tienda
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brujula -d tienda"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy

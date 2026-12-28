@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: brujula
+      POSTGRES_PASSWORD: brujula
+      POSTGRES_DB: tienda
+  api:
+    build: .
+    depends_on:
+      - db

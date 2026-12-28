@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: brujula
+      POSTGRES_PASSWORD: brujula_local
+      POSTGRES_DB: brujula
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brujula -d brujula -h 127.0.0.1"]
+      interval: 2s
+      retries: 30
+
+  web:
+    image: nginx:1.30-alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - portada:/usr/share/nginx/html
+    depends_on:
+      db:
+        condition: service_healthy
+    pre_start:
+      - image: postgres:18.7-alpine
+        user: postgres
+        environment:
+          PGPASSWORD: brujula_local
+        command: ["psql", "-h", "db", "-U", "brujula", "-d", "brujula",
+                  "-v", "ON_ERROR_STOP=1", "-f", "/sql/catalogo.sql"]
+        volumes:
+          - ./sql:/sql:ro
+      - image: postgres:18.7-alpine
+        user: root
+        environment:
+          PGPASSWORD: brujula_local
+        command: ["psql", "-h", "db", "-U", "brujula", "-d", "brujula",
+                  "-H", "-o", "/usr/share/nginx/html/index.html",
+                  "-c", "SELECT producto, precio FROM productos ORDER BY producto_id"]
+
+volumes:
+  pgdata:
+  portada:

@@ -1,0 +1,8 @@
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS build
+WORKDIR /src
+COPY go.mod main.go ./
+RUN CGO_ENABLED=0 GOARCH=loong64 go build -o /out/saludo .
+
+FROM scratch
+COPY --from=build /out/saludo /saludo
+ENTRYPOINT ["/saludo"]

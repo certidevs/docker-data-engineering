@@ -1,0 +1,7 @@
+services:
+  comelona:
+    build: .
+    deploy:
+      resources:
+        limits:
+          memory: 64m

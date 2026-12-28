@@ -1,0 +1,21 @@
+name: tienda
+
+services:
+  web:
+    build: .
+    image: tienda:1
+    ports:
+      - "8080:8000"
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:8-alpine
+    command: redis-server --appendonly yes
+    expose:
+      - "6379"
+    volumes:
+      - datos:/data
+
+volumes:
+  datos:

@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_PASSWORD: secreto-local
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -h 127.0.0.1"]
+      interval: 2s
+      retries: 15
+
+  migracion:
+    image: postgres:18.7-alpine
+    environment:
+      PGPASSWORD: secreto-local
+    command: psql -h db -U postgres -c "CREATE TABLE IF NOT EXISTS pedidos (id serial)"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    image: postgres:18.7-alpine
+    environment:
+      PGPASSWORD: secreto-local
+    command: psql -h db -U postgres -c "SELECT count(*) AS pedidos FROM pedidos"
+    depends_on:
+      migracion:
+        condition: service_completed_successfully

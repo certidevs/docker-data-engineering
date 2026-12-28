@@ -1,0 +1,9 @@
+services:
+  app:
+    image: alpine:${ALPINE_VERSION:-3}
+    command: sh -c 'env | grep -E "SALUDO|ENTORNO|NIVEL_LOG" | sort'
+    environment:
+      SALUDO: ${SALUDO:-Hola}
+      ENTORNO: ${ENTORNO:?define ENTORNO en .env o en la terminal}
+    env_file:
+      - ./app.env

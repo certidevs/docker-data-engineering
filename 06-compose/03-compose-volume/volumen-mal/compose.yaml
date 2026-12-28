@@ -1,0 +1,10 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: secreto-local
+    volumes:
+      - datos:/var/lib/postgresql/data
+
+volumes:
+  datos:

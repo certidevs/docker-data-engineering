@@ -1,0 +1,12 @@
+services:
+  agente:
+    image: python:3.14-slim
+    command: tail -f /dev/null
+    volumes:
+      - ./datos:/datos:ro
+    networks:
+      - interna
+
+networks:
+  interna:
+    internal: true

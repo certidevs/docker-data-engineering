@@ -1,0 +1,9 @@
+{
+  "proxies": {
+    "default": {
+      "httpProxy": "http://proxy.brujula.test:3128",
+      "httpsProxy": "http://proxy.brujula.test:3128",
+      "noProxy": "localhost,127.0.0.1,.brujula.test"
+    }
+  }
+}

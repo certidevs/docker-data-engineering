@@ -1,0 +1,14 @@
+name: brujula
+
+services:
+  web:
+    image: ${IMAGEN:?Define IMAGEN con la versión que quieres desplegar}
+    restart: unless-stopped
+    ports:
+      - "${PUERTO:-80}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ | grep -q Brújula"]
+      interval: 2s
+      retries: 5
+    logging:
+      driver: local

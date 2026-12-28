@@ -1,0 +1,11 @@
+services:
+  modelo:
+    build:
+      context: .
+      dockerfile: Dockerfile.modelo
+  cliente:
+    build:
+      context: .
+      dockerfile: Dockerfile.cliente
+    depends_on:
+      - modelo

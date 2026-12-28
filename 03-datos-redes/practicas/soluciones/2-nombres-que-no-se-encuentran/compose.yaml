@@ -1,0 +1,16 @@
+services:
+  bd:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: brujula
+      POSTGRES_PASSWORD: brujula
+      POSTGRES_DB: tienda
+    networks:
+      - datos
+  web:
+    build: .
+    networks:
+      - datos
+
+networks:
+  datos:

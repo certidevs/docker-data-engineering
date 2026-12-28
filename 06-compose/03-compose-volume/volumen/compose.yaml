@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: secreto-local
+      POSTGRES_DB: tienda
+    volumes:
+      - datos:/var/lib/postgresql
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tienda -h 127.0.0.1"]
+      interval: 2s
+      retries: 15
+
+volumes:
+  datos:

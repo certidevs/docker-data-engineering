@@ -1,0 +1,15 @@
+services:
+  app:
+    image: python:3.14-slim
+    command: python /codigo/app.py
+    volumes:
+      - ./app.py:/codigo/app.py:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    models:
+      - llm
+
+models:
+  llm:
+    model: ai/smollm2:360M-Q4_K_M
+    context_size: 4096

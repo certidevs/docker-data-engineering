@@ -1,0 +1,19 @@
+services:
+  app:
+    image: python:3.14-slim
+    init: true
+    command: python /codigo/app.py
+    volumes:
+      - ./app.py:/codigo/app.py:ro
+    environment:
+      LLM_URL: ${LLM_URL:-http://doble:8000/engines/v1}
+      LLM_MODEL: ${LLM_MODEL:-simulado}
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  doble:
+    image: python:3.14-slim
+    init: true
+    command: python /codigo/doble.py
+    volumes:
+      - ./doble.py:/codigo/doble.py:ro
