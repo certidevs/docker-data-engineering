@@ -11,6 +11,7 @@ lab=datos/brujula-docker
 [ -d "$lab" ] || { echo "Falta el laboratorio: python3 datos/descargar.py"; exit 1; }
 aparte="$(mktemp -d)"
 echo "token-de-ejemplo" > "$aparte/token.txt"
+mkdir "$aparte/comun" && echo '{"moneda":"EUR"}' > "$aparte/comun/config.json"
 ssh-keygen -q -t ed25519 -N '' -C clave-de-demo -f "$aparte/clave_demo"
 openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=proxy.brujula.test \
   -keyout "$aparte/ca.key" -out "$aparte/proxy-brujula.crt" 2> /dev/null
@@ -21,7 +22,7 @@ export ENTORNO=desarrollo VERSION=1 IMAGEN=tienda:1
 # Opciones que lleva la orden en la lección
 opciones() {
   case "$1" in
-    */Dockerfile.comun) echo "--build-context comun=$(dirname "$1")/comun" ;;
+    */Dockerfile.comun) echo "--build-context comun=$aparte/comun" ;;
     */Dockerfile.secreto) echo "--secret id=api_token,src=$aparte/token.txt" ;;
     */Dockerfile.ssh) echo "--ssh default=$aparte/clave_demo" ;;
   esac
