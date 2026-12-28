@@ -2,8 +2,6 @@
 
 Ejecuta tu aplicación con un usuario sin privilegios usando USER, resuelve los errores de permisos que aparecen y entiende qué añade el modo rootless de Docker.
 
-- `Dockerfile`
-- `app.py`
 - `visitas/Dockerfile`
 - `visitas/Dockerfile.api`
 - `visitas/Dockerfile.root`

@@ -7,4 +7,5 @@ Acelera las instalaciones con montajes de caché, usa una clave solo en el paso 
 - `Dockerfile.secreto`
 - `Dockerfile.ssh`
 - `app.py`
+- `requirements.txt`
 - `ordenes.sh`: las órdenes de la lección, en orden

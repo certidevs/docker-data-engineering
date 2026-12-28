@@ -8,4 +8,5 @@ Usa la sección build de compose.yaml para construir tu propia imagen: contexto,
 - `api/compose.yaml`
 - `crlf/Dockerfile`
 - `crlf/compose.yaml`
+- `crlf/entrada.sh`
 - `ordenes.sh`: las órdenes de la lección, en orden

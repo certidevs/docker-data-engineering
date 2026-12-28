@@ -5,5 +5,6 @@ Controla qué ficheros recibe el constructor, escribe un .dockerignore eficaz, u
 - `Dockerfile`
 - `Dockerfile.comun`
 - `Dockerfile.fuera`
+- `comun/config.json`
 - `main.py`
 - `ordenes.sh`: las órdenes de la lección, en orden

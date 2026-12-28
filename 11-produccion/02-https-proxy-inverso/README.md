@@ -4,7 +4,6 @@ Pon Caddy delante de la tienda con Docker Compose, redirige HTTP a HTTPS, compru
 
 - `caddy/Caddyfile`
 - `compose.https.yaml`
-- `compose.yaml`
 - `ordenes.sh`: las órdenes de la lección, en orden
 
 Usa los datos del curso: descárgalos antes con `uv run python datos/descargar.py`.
